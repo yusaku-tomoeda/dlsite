@@ -1,0 +1,36 @@
+{
+  "name": "mebuki-zensen",
+  "productName": "めぶき前線！ ～世界樹とふたばの魔女～",
+  "author": "綿毛定休日",
+  "description": "ライフゲームのルールで草木を育て、世界樹を守る1人用タワーディフェンス。",
+  "version": "1.0.0",
+  "private": true,
+  "main": "desktop.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/engine.cjs && node test/game.cjs",
+    "test:ui": "node test/play.cjs",
+    "test:campaign": "node test/campaign.cjs",
+    "test:ending": "node test/ending.cjs",
+    "test:desktop": "node test/desktop.cjs",
+    "test:zip": "node test/desktop.cjs --from-zip",
+    "test:zip:web": "node test/desktop.cjs --from-zip --web",
+    "store:dlsite": "node tools/dlsite.cjs",
+    "store:images": "node tools/dlsite-images.cjs",
+    "store:trailer": "node tools/trailer.cjs",
+    "test:package": "node test/packages.cjs",
+    "preview": "node test/campaign.cjs && node test/movie.cjs && node tools/store.cjs",
+    "build:win": "node tools/windows.cjs",
+    "archive": "node tools/archive.cjs",
+    "steam": "node tools/steam.cjs",
+    "art": "node tools/art.cjs && node tools/icons.cjs && node tools/provenance.cjs"
+  },
+  "devDependencies": {
+    "@electron/asar": "^4.0.0",
+    "@fontsource/m-plus-rounded-1c": "^5.2.0",
+    "electron": "45.8.2",
+    "playwright-core": "1.66.1",
+    "resedit": "^3.0.0",
+    "sharp": "^0.35.6"
+  }
+}

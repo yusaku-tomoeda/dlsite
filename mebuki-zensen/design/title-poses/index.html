@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>めぶき前線！ ｜ タイトルの立ち絵</title>
+<style>
+@font-face{font-family:round;src:url(../../game/assets/rounded.woff2)}
+*{box-sizing:border-box}body{margin:0;color:#193f36;font:16px round,"Yu Gothic",sans-serif;background:#f7f1df}main{max-width:1460px;margin:auto;padding:clamp(16px,3vw,48px)}
+header,nav,.caption,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,2.1vw,36px);letter-spacing:.08em}header p{margin-bottom:4px;color:#946129;font-size:13px;letter-spacing:.12em}
+nav{padding:5px;background:#eae0c8;border-radius:32px;gap:3px}button{font:inherit;border:none;background:none;color:inherit;cursor:pointer}nav button,dialog button{padding:9px 19px;border-radius:27px;font-size:14px}button[aria-pressed=true],dialog button{background:#164f44;color:#fffbed}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.5vw,28px);margin:22px auto}article{background:#fffdf5;border-radius:16px;border:1px solid #d8cba9;overflow:hidden}
+.art{display:block;cursor:zoom-in;width:100%;padding:4%;background:radial-gradient(ellipse,#fffdf5,#efead9)}.art img{width:100%;max-height:66vh;object-fit:contain;display:block}
+.caption{padding:14px 16px}h2{font-size:clamp(15px,1.3vw,20px)}b{color:#a5482e;padding-right:10px}a{font-size:13px;color:#316150;text-underline-offset:4px}footer{font-size:13px;color:#526f60}
+section.pc{grid-template-columns:1fr;max-width:1050px}.pc .art{padding:0;background:#164139}.pc .art img{max-height:none}
+dialog{border:none;border-radius:14px;background:#faf5e6;padding:12px;color:inherit;max-width:96vw;max-height:97dvh}dialog::backdrop{background:#081e19d9}dialog img{max-width:90vw;max-height:79dvh;display:block;object-fit:contain;margin:auto}dialog footer{margin-top:10px}
+@media(max-width:800px){nav{margin-top:6px}section{grid-template-columns:1fr;max-width:480px}nav button,dialog button{padding:8px 13px;font-size:13px}.caption{padding:13px}header{justify-content:center}header div{text-align:center}}
+</style>
+<main>
+<header><div><p>めぶき前線！</p><h1>タイトル画面の立ち絵</h1></div>
+<nav aria-label="表示を切り替え"><button aria-pressed="true" data-mode="">立ち絵</button><button aria-pressed="false" data-mode="pc">PC版</button></nav></header>
+<section></section>
+<footer><span>タイトル画面にはB案「若木を抱えて」を採用しました。絵を選ぶと拡大できます。</span><a href="previous.png">変更前の立ち絵を見る</a></footer>
+</main>
+<dialog><img alt=""><footer><button id="prev">← 前へ</button><span></span><button id="next">次へ →</button><button id="close">閉じる</button></footer></dialog>
+<script>
+const list=[['A','森へ誘う','invite'],['B','若木を抱えて','sprout'],['C','魔法を放つ瞬間','magic']];
+const $=s=>document.querySelector(s), d=$('dialog');let mode='',pos=0;
+const path=k=>k+(mode?'-'+mode+'.jpg':'.png');
+function draw(){
+ $('section').className=mode;
+ $('section').innerHTML=list.map(([key,title,id],i)=>'<article><button class="art" data-i="'+i+'" aria-label="'+title+'を拡大"><img src="'+path(id)+'" alt="'+title+'"></button><div class="caption"><h2><b>'+key+'</b>'+title+'</h2><a href="'+id+'.png">透過PNG ↗</a></div></article>').join('');
+}
+function show(n){pos=(n+3)%3;const [k,title,id]=list[pos];$('dialog img').src=path(id);$('dialog img').alt=title;$('dialog span').textContent=k+'　'+title;if(!d.open)d.showModal()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('nav button').forEach(t=>t.setAttribute('aria-pressed',t===b));draw()});
+$('section').onclick=e=>{const t=e.target.closest('button');if(t)show(+t.dataset.i)};
+$('#prev').onclick=()=>show(pos-1);$('#next').onclick=()=>show(pos+1);$('#close').onclick=()=>d.close();
+d.onkeydown=e=>{if(e.key==='ArrowLeft')show(pos-1);if(e.key==='ArrowRight')show(pos+1)};
+d.onclick=e=>{if(e.target===d)d.close()};draw()
+</script>
+</html>

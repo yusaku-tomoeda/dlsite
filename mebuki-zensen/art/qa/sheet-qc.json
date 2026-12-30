@@ -1,0 +1,928 @@
+{
+  "schema": "generate2dsprite.sheet_qc.v1",
+  "check": "spill",
+  "status": "pass",
+  "method": "8-connected components at alpha > 127 (solid) and > 16 (visible edge) on the raw sheet; a component belongs to the cell holding most of its pixels; cells are forge_core.rounded_grid_boxes; specks are forge_core.alpha_hygiene('both') counts",
+  "notProven": [
+    "Whether an overhang is intended art such as a tail or weapon trail.",
+    "Whether a cell's pose, anatomy or identity is correct; run sheet_qc.py frames and look at the frames.",
+    "That a different crop or slicing method would be safe: only the nominal grid was measured."
+  ],
+  "checks": [
+    {
+      "id": "cross_cell_components",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0,
+      "cells": [],
+      "note": "solid parts crossing a cell line are cut or misassigned when the sheet is sliced"
+    },
+    {
+      "id": "cross_cell_visible",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0,
+      "note": "the same test on the visible edge (alpha > 16)"
+    },
+    {
+      "id": "sheet_edge",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0,
+      "note": "art touching the sheet border was cut by the image edge"
+    },
+    {
+      "id": "empty_cells",
+      "status": "pass",
+      "value": [],
+      "threshold": [],
+      "note": "the first 16 cells must each hold a subject"
+    },
+    {
+      "id": "boundary_band",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0,
+      "note": "solid pixels within 8 px of a cell line; a different crop or rounding can cut them"
+    },
+    {
+      "id": "safe_frame",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0,
+      "cells": [],
+      "note": "owned art closer than 15% of the cell to its edge; ask for more margin next time"
+    },
+    {
+      "id": "faint_specks",
+      "status": "pass",
+      "value": {
+        "floor_px": 0,
+        "detached_components": 0
+      },
+      "threshold": 0,
+      "note": "alpha haze and detached specks; process removes them with --alpha-hygiene both"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "../atlas.png",
+      "sha256": "c92e01a974a483171b97051916a2bc2f21fef55c4a1bf0e78cea0ae4a0f78a44",
+      "bytes": 2111464
+    }
+  ],
+  "outputs": [
+    {
+      "path": "spill-overlay.png",
+      "sha256": "529b5fb9cce9104a21e7a4878b03c052ea9c4d2b16e2d123cf6624d7d869cc6e",
+      "bytes": 1420466
+    }
+  ],
+  "tool": {
+    "name": "sheet_qc.py",
+    "version": "0.6.0"
+  },
+  "image": {
+    "sha256": "c92e01a974a483171b97051916a2bc2f21fef55c4a1bf0e78cea0ae4a0f78a44",
+    "size": [
+      1600,
+      1600
+    ],
+    "source_mode": "RGBA",
+    "bit_depth": 8,
+    "conversion": "none",
+    "keyed": null
+  },
+  "grid": {
+    "rows": 4,
+    "cols": 4,
+    "cell_boxes": [
+      [
+        0,
+        0,
+        400,
+        400
+      ],
+      [
+        400,
+        0,
+        800,
+        400
+      ],
+      [
+        800,
+        0,
+        1200,
+        400
+      ],
+      [
+        1200,
+        0,
+        1600,
+        400
+      ],
+      [
+        0,
+        400,
+        400,
+        800
+      ],
+      [
+        400,
+        400,
+        800,
+        800
+      ],
+      [
+        800,
+        400,
+        1200,
+        800
+      ],
+      [
+        1200,
+        400,
+        1600,
+        800
+      ],
+      [
+        0,
+        800,
+        400,
+        1200
+      ],
+      [
+        400,
+        800,
+        800,
+        1200
+      ],
+      [
+        800,
+        800,
+        1200,
+        1200
+      ],
+      [
+        1200,
+        800,
+        1600,
+        1200
+      ],
+      [
+        0,
+        1200,
+        400,
+        1600
+      ],
+      [
+        400,
+        1200,
+        800,
+        1600
+      ],
+      [
+        800,
+        1200,
+        1200,
+        1600
+      ],
+      [
+        1200,
+        1200,
+        1600,
+        1600
+      ]
+    ],
+    "rounding": "half-up (forge_core.rounded_grid_boxes)"
+  },
+  "params": {
+    "alpha_threshold": 127,
+    "edge_threshold": 16,
+    "min_area": 64,
+    "band_px": 8,
+    "safe_margin": 0.15,
+    "expect": 16,
+    "connectivity": 8
+  },
+  "cells": [
+    {
+      "cell": [
+        0,
+        0
+      ],
+      "index": 0,
+      "box": [
+        0,
+        0,
+        400,
+        400
+      ],
+      "owned_components": 1,
+      "owned_area": 34143,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        97,
+        74,
+        303,
+        328
+      ],
+      "margins_px": {
+        "left": 97,
+        "top": 74,
+        "right": 97,
+        "bottom": 72
+      },
+      "margins_frac": {
+        "left": 0.2425,
+        "top": 0.185,
+        "right": 0.2425,
+        "bottom": 0.18
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        0,
+        1
+      ],
+      "index": 1,
+      "box": [
+        400,
+        0,
+        800,
+        400
+      ],
+      "owned_components": 1,
+      "owned_area": 38243,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        474,
+        74,
+        727,
+        326
+      ],
+      "margins_px": {
+        "left": 74,
+        "top": 74,
+        "right": 73,
+        "bottom": 74
+      },
+      "margins_frac": {
+        "left": 0.185,
+        "top": 0.185,
+        "right": 0.1825,
+        "bottom": 0.185
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        0,
+        2
+      ],
+      "index": 2,
+      "box": [
+        800,
+        0,
+        1200,
+        400
+      ],
+      "owned_components": 1,
+      "owned_area": 39141,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        874,
+        74,
+        1127,
+        325
+      ],
+      "margins_px": {
+        "left": 74,
+        "top": 74,
+        "right": 73,
+        "bottom": 75
+      },
+      "margins_frac": {
+        "left": 0.185,
+        "top": 0.185,
+        "right": 0.1825,
+        "bottom": 0.1875
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        0,
+        3
+      ],
+      "index": 3,
+      "box": [
+        1200,
+        0,
+        1600,
+        400
+      ],
+      "owned_components": 1,
+      "owned_area": 46284,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        1274,
+        74,
+        1527,
+        328
+      ],
+      "margins_px": {
+        "left": 74,
+        "top": 74,
+        "right": 73,
+        "bottom": 72
+      },
+      "margins_frac": {
+        "left": 0.185,
+        "top": 0.185,
+        "right": 0.1825,
+        "bottom": 0.18
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        1,
+        0
+      ],
+      "index": 4,
+      "box": [
+        0,
+        400,
+        400,
+        800
+      ],
+      "owned_components": 1,
+      "owned_area": 40031,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        73,
+        480,
+        327,
+        720
+      ],
+      "margins_px": {
+        "left": 73,
+        "top": 80,
+        "right": 73,
+        "bottom": 80
+      },
+      "margins_frac": {
+        "left": 0.1825,
+        "top": 0.2,
+        "right": 0.1825,
+        "bottom": 0.2
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        1,
+        1
+      ],
+      "index": 5,
+      "box": [
+        400,
+        400,
+        800,
+        800
+      ],
+      "owned_components": 9,
+      "owned_area": 42879,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        473,
+        481,
+        727,
+        719
+      ],
+      "margins_px": {
+        "left": 73,
+        "top": 81,
+        "right": 73,
+        "bottom": 81
+      },
+      "margins_frac": {
+        "left": 0.1825,
+        "top": 0.2025,
+        "right": 0.1825,
+        "bottom": 0.2025
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        1,
+        2
+      ],
+      "index": 6,
+      "box": [
+        800,
+        400,
+        1200,
+        800
+      ],
+      "owned_components": 1,
+      "owned_area": 23796,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        916,
+        473,
+        1084,
+        727
+      ],
+      "margins_px": {
+        "left": 116,
+        "top": 73,
+        "right": 116,
+        "bottom": 73
+      },
+      "margins_frac": {
+        "left": 0.29,
+        "top": 0.1825,
+        "right": 0.29,
+        "bottom": 0.1825
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        1,
+        3
+      ],
+      "index": 7,
+      "box": [
+        1200,
+        400,
+        1600,
+        800
+      ],
+      "owned_components": 1,
+      "owned_area": 33346,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        1273,
+        494,
+        1527,
+        706
+      ],
+      "margins_px": {
+        "left": 73,
+        "top": 94,
+        "right": 73,
+        "bottom": 94
+      },
+      "margins_frac": {
+        "left": 0.1825,
+        "top": 0.235,
+        "right": 0.1825,
+        "bottom": 0.235
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        2,
+        0
+      ],
+      "index": 8,
+      "box": [
+        0,
+        800,
+        400,
+        1200
+      ],
+      "owned_components": 1,
+      "owned_area": 29303,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        73,
+        903,
+        327,
+        1097
+      ],
+      "margins_px": {
+        "left": 73,
+        "top": 103,
+        "right": 73,
+        "bottom": 103
+      },
+      "margins_frac": {
+        "left": 0.1825,
+        "top": 0.2575,
+        "right": 0.1825,
+        "bottom": 0.2575
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        2,
+        1
+      ],
+      "index": 9,
+      "box": [
+        400,
+        800,
+        800,
+        1200
+      ],
+      "owned_components": 1,
+      "owned_area": 37658,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        473,
+        885,
+        727,
+        1116
+      ],
+      "margins_px": {
+        "left": 73,
+        "top": 85,
+        "right": 73,
+        "bottom": 84
+      },
+      "margins_frac": {
+        "left": 0.1825,
+        "top": 0.2125,
+        "right": 0.1825,
+        "bottom": 0.21
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        2,
+        2
+      ],
+      "index": 10,
+      "box": [
+        800,
+        800,
+        1200,
+        1200
+      ],
+      "owned_components": 1,
+      "owned_area": 43826,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        873,
+        882,
+        1127,
+        1119
+      ],
+      "margins_px": {
+        "left": 73,
+        "top": 82,
+        "right": 73,
+        "bottom": 81
+      },
+      "margins_frac": {
+        "left": 0.1825,
+        "top": 0.205,
+        "right": 0.1825,
+        "bottom": 0.2025
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        2,
+        3
+      ],
+      "index": 11,
+      "box": [
+        1200,
+        800,
+        1600,
+        1200
+      ],
+      "owned_components": 1,
+      "owned_area": 34216,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        1273,
+        906,
+        1527,
+        1094
+      ],
+      "margins_px": {
+        "left": 73,
+        "top": 106,
+        "right": 73,
+        "bottom": 106
+      },
+      "margins_frac": {
+        "left": 0.1825,
+        "top": 0.265,
+        "right": 0.1825,
+        "bottom": 0.265
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        3,
+        0
+      ],
+      "index": 12,
+      "box": [
+        0,
+        1200,
+        400,
+        1600
+      ],
+      "owned_components": 1,
+      "owned_area": 41354,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        74,
+        1279,
+        327,
+        1520
+      ],
+      "margins_px": {
+        "left": 74,
+        "top": 79,
+        "right": 73,
+        "bottom": 80
+      },
+      "margins_frac": {
+        "left": 0.185,
+        "top": 0.1975,
+        "right": 0.1825,
+        "bottom": 0.2
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        3,
+        1
+      ],
+      "index": 13,
+      "box": [
+        400,
+        1200,
+        800,
+        1600
+      ],
+      "owned_components": 1,
+      "owned_area": 37387,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        474,
+        1274,
+        726,
+        1527
+      ],
+      "margins_px": {
+        "left": 74,
+        "top": 74,
+        "right": 74,
+        "bottom": 73
+      },
+      "margins_frac": {
+        "left": 0.185,
+        "top": 0.185,
+        "right": 0.185,
+        "bottom": 0.1825
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        3,
+        2
+      ],
+      "index": 14,
+      "box": [
+        800,
+        1200,
+        1200,
+        1600
+      ],
+      "owned_components": 4,
+      "owned_area": 28143,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        890,
+        1273,
+        1109,
+        1527
+      ],
+      "margins_px": {
+        "left": 90,
+        "top": 73,
+        "right": 91,
+        "bottom": 73
+      },
+      "margins_frac": {
+        "left": 0.225,
+        "top": 0.1825,
+        "right": 0.2275,
+        "bottom": 0.1825
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    },
+    {
+      "cell": [
+        3,
+        3
+      ],
+      "index": 15,
+      "box": [
+        1200,
+        1200,
+        1600,
+        1600
+      ],
+      "owned_components": 1,
+      "owned_area": 37920,
+      "components_over_line": 0,
+      "pixels_over_line": 0,
+      "overhang_px": 0,
+      "visible_pixels_over_line": 0,
+      "visible_overhang_px": 0,
+      "intruders": [],
+      "expected": true,
+      "owned_bbox": [
+        1273,
+        1298,
+        1527,
+        1502
+      ],
+      "margins_px": {
+        "left": 73,
+        "top": 98,
+        "right": 73,
+        "bottom": 98
+      },
+      "margins_frac": {
+        "left": 0.1825,
+        "top": 0.245,
+        "right": 0.1825,
+        "bottom": 0.245
+      },
+      "cut_by_cell_edge": false,
+      "inside_safe_frame": true
+    }
+  ],
+  "crossing_components": [],
+  "visible_crossing_components": [],
+  "boundary_band": [
+    {
+      "axis": "x",
+      "at": 400,
+      "solid_px": 0
+    },
+    {
+      "axis": "x",
+      "at": 800,
+      "solid_px": 0
+    },
+    {
+      "axis": "x",
+      "at": 1200,
+      "solid_px": 0
+    },
+    {
+      "axis": "y",
+      "at": 400,
+      "solid_px": 0
+    },
+    {
+      "axis": "y",
+      "at": 800,
+      "solid_px": 0
+    },
+    {
+      "axis": "y",
+      "at": 1200,
+      "solid_px": 0
+    }
+  ],
+  "specks": {
+    "floor_px": 0,
+    "detached_px": 0,
+    "detached_components": 0,
+    "max_removed_alpha": 0,
+    "soft_alpha_histogram": {
+      "1-4": 0,
+      "5-15": 0,
+      "16-63": 6549,
+      "64-127": 8695
+    }
+  }
+}

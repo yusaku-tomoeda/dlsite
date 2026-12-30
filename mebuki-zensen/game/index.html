@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d3834">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>めぶき前線！ ～世界樹とふたばの魔女～</title>
+<link rel="icon" href="assets/sapling.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="titleScreen">
+ <div class="vista"></div>
+ <div class="cast" aria-hidden="true">
+   <div class="halo"></div>
+   <img class="lead" src="assets/main.webp" alt="" fetchpriority="high">
+   <img class="pet bean" src="assets/sapling.webp" alt="">
+   <img class="pet star" src="assets/star.webp" alt="">
+   <img class="pet imp" src="assets/normal.webp" alt="">
+ </div>
+ <div class="titleNav">
+  <h1><img src="assets/logo.webp" alt="めぶき前線！ ～世界樹とふたばの魔女～" fetchpriority="high"></h1>
+  <div class="titleButtons">
+   <button class="gold play" id="play" data-action="modes"><i data-i="play"></i><span>ゲーム開始</span><i data-i="right"></i></button>
+   <div class="subs">
+    <button data-action="guide"><i data-i="book"></i>遊び方</button>
+    <button data-action="scores"><i data-i="cup"></i>戦績</button>
+   </div>
+  </div>
+ </div>
+ <div class="utilities">
+  <button class="round" data-action="sound" aria-label="音の切り替え"><i data-i="sound"></i></button>
+  <button class="round" data-action="settings" aria-label="設定"><i data-i="gear"></i></button>
+  <button class="round full" data-action="full" aria-label="全画面の切り替え"><i data-i="full"></i></button>
+ </div>
+ <small class="version"><span id="studio">制作　綿毛定休日</span><span>Ver. 1.0.0</span></small>
+</main>
+<main id="game" hidden>
+ <div class="layout">
+  <aside class="left">
+   <img class="mark" src="assets/logo.webp" alt="めぶき前線！ ～世界樹とふたばの魔女～">
+   <section class="wood hud">
+    <div class="waveRow"><div id="modeLabel"></div><b id="wave"></b></div>
+    <div class="health">
+     <div><i data-i="heart"></i><span>世界樹</span><b id="hp"></b><small id="maximum"></small></div>
+     <div class="bar"><div id="life"></div></div>
+    </div>
+    <div class="energy"><img src="assets/drop.webp" alt=""><span>しずく</span><b id="energy"></b></div>
+    <button class="round" data-action="menu" aria-label="メニュー"><i data-i="menu"></i></button>
+   </section>
+   <section class="wood stats">
+    <button id="points" data-action="score"><i data-i="cup"></i><span>スコア</span><b id="score">0</b></button>
+    <div><i data-i="cycle"></i><span>世代</span><b id="gen"></b></div>
+    <div><i data-i="leaf"></i><span>草木</span><b id="alive"></b></div>
+    <div><i data-i="swords"></i><span>撃破</span><b id="kills"></b></div>
+   </section>
+   <div class="navButtons">
+    <button data-action="book"><i data-i="book"></i>図鑑</button>
+    <button data-action="menu"><i data-i="menu"></i>メニュー</button>
+   </div>
+  </aside>
+  <section class="middle">
+   <div class="strip">
+    <b id="phase"></b>
+    <button id="threat" data-action="threat"></button>
+    <span id="mobGen"></span>
+    <button data-action="zoom" id="zoom" aria-label="盤面を拡大"><i data-i="zoom"></i></button>
+   </div>
+   <div id="field">
+    <canvas id="board" width="936" height="936" tabindex="0" aria-label="防衛盤面。選んだ形で若木を植えます。矢印キーで移動し、Enterで決定。"></canvas>
+    <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div id="banner" hidden></div>
+    <div id="shade" hidden><button class="gold" data-action="start"><i data-i="play"></i>再開する</button></div>
+   </div>
+  </section>
+  <aside class="right">
+   <section class="tip wood"><img src="assets/joy.webp" alt=""><span id="tip"></span></section>
+   <section class="wood deck">
+    <h2>若木を植える</h2>
+    <div id="patterns"></div>
+    <div class="tools">
+     <button id="erase" data-action="erase"><i data-i="shovel"></i>抜く</button>
+     <button id="undo" data-action="undo"><i data-i="undo"></i>戻す</button>
+     <button id="predict" data-action="predict"><i data-i="eye"></i>予測</button>
+    </div>
+   </section>
+   <section class="transport">
+    <div class="rate" id="rate"><button data-speed="1">×1</button><button data-speed="2">×2</button><button data-speed="3">×3</button></div>
+    <button id="start" data-action="start" class="gold"></button>
+   </section>
+  </aside>
+ </div>
+ <canvas id="lens" hidden width="380" height="380"></canvas>
+</main>
+<canvas id="atmosphere" aria-hidden="true"></canvas>
+<dialog id="modal" aria-labelledby="heading">
+ <header><h2 id="heading"></h2><button class="round" aria-label="閉じる" id="close" data-action="close"><i data-i="close"></i></button></header>
+ <div id="content"></div>
+ <footer id="actions"></footer>
+</dialog>
+<div id="message" role="status" hidden></div>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+<script src="audio.js"></script>
+<script src="render.js"></script>
+<script src="garden.js"></script>
+<script src="dialogs.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

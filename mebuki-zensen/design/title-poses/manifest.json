@@ -1,0 +1,39 @@
+{
+  "art_source": "host_image",
+  "route": "image_gen",
+  "model": null,
+  "estimateUsd": null,
+  "references": [
+    "previous.png",
+    "../../art/magic.png",
+    "../../art/joy.png"
+  ],
+  "status": "B案「若木を抱えて」をタイトル画面に採用",
+  "selected": "sprout.png",
+  "assets": [
+    {
+      "file": "invite.png",
+      "width": 1086,
+      "height": 1448,
+      "hasAlpha": true,
+      "sha256": "97beb220477d87ddb1888cca98ae3886af4ed8557f05f9001fa22a62d8d456bd",
+      "prompt": "invite.txt"
+    },
+    {
+      "file": "sprout.png",
+      "width": 1086,
+      "height": 1448,
+      "hasAlpha": true,
+      "sha256": "eb7d8c131d58a4a606e39ebcacbd458ab0315a576e745f1a27e45217f028f099",
+      "prompt": "sprout.txt"
+    },
+    {
+      "file": "magic.png",
+      "width": 1086,
+      "height": 1448,
+      "hasAlpha": true,
+      "sha256": "08de1f55e3dea5ad7242a00bc594809cb4d14afc1dbc2e9f971b0c481058e9ee",
+      "prompt": "magic.txt"
+    }
+  ]
+}

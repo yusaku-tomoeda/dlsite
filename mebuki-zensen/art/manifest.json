@@ -1,0 +1,145 @@
+{
+  "title": "めぶき前線！ ～世界樹とふたばの魔女～",
+  "assets": [
+    {
+      "artifact": "cast.png",
+      "prompt": "cast.txt",
+      "art_source": "host_image",
+      "route": "image_gen",
+      "model": null,
+      "estimateUsd": null,
+      "width": 1254,
+      "height": 1254,
+      "hasAlpha": true,
+      "sha256": "114b15d73125a9ff6dcb80991942eb97b4ab0e021f4eed642fafcce0c09f27bc"
+    },
+    {
+      "artifact": "dawn.png",
+      "prompt": "dawn.txt",
+      "art_source": "host_image",
+      "route": "image_gen",
+      "model": null,
+      "estimateUsd": null,
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "sha256": "d3d08f74c2df3d10fbda0f598eb18de2d9ffd788e50b3270ae91f318351b09ed"
+    },
+    {
+      "artifact": "effects.png",
+      "prompt": "effects.txt",
+      "art_source": "host_image",
+      "route": "image_gen",
+      "model": null,
+      "estimateUsd": null,
+      "width": 1254,
+      "height": 1254,
+      "hasAlpha": false,
+      "sha256": "dfe4dffdf9b905a89fbf670fcf970abcdf2d96b776a0b9afd5bdadaf5ce75417"
+    },
+    {
+      "artifact": "forest.png",
+      "prompt": "forest.txt",
+      "art_source": "host_image",
+      "route": "image_gen",
+      "model": null,
+      "estimateUsd": null,
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "sha256": "1a909052cd5127281c01c9791331ad28eae1d963e50d00bb3784eb824f95e693"
+    },
+    {
+      "artifact": "grove.png",
+      "prompt": "grove.txt",
+      "art_source": "host_image",
+      "route": "image_gen",
+      "model": null,
+      "estimateUsd": null,
+      "width": 1254,
+      "height": 1254,
+      "hasAlpha": false,
+      "sha256": "f070e27ac1f5e93a6f71a783ace4b01acdad0ee4b8dae7565552d840795fc1cf"
+    },
+    {
+      "artifact": "joy.png",
+      "prompt": "joy.txt",
+      "art_source": "host_image",
+      "route": "image_gen",
+      "model": null,
+      "estimateUsd": null,
+      "width": 1254,
+      "height": 1254,
+      "hasAlpha": true,
+      "sha256": "39a65adc8f3c08c037da1e2a44622c619f82dbd07a2054940b9d17bcf20e6a2b"
+    },
+    {
+      "artifact": "logo.png",
+      "prompt": "logo.txt",
+      "art_source": "host_image",
+      "route": "image_gen",
+      "model": null,
+      "estimateUsd": null,
+      "width": 1942,
+      "height": 809,
+      "hasAlpha": true,
+      "sha256": "d4568b3212146832cdc468ef04d892decdf33e4324783e8c20b6e3f5e3cb89d6"
+    },
+    {
+      "artifact": "magic.png",
+      "prompt": "magic.txt",
+      "art_source": "host_image",
+      "route": "image_gen",
+      "model": null,
+      "estimateUsd": null,
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": true,
+      "sha256": "3ddd74d205a2d84b239dd7f4d85dab3e1598c802e4f61cbf30955ce70c62fe9e"
+    },
+    {
+      "artifact": "main.png",
+      "prompt": "main.txt",
+      "art_source": "host_image",
+      "route": "image_gen",
+      "model": null,
+      "estimateUsd": null,
+      "width": 1086,
+      "height": 1448,
+      "hasAlpha": true,
+      "sha256": "eb7d8c131d58a4a606e39ebcacbd458ab0315a576e745f1a27e45217f028f099"
+    },
+    {
+      "artifact": "valley.png",
+      "prompt": "valley.txt",
+      "art_source": "host_image",
+      "route": "image_gen",
+      "model": null,
+      "estimateUsd": null,
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "sha256": "8fe5c0473e22bfd0e41197aa657e1825b761d8eb0e3e1a322b835efee051d86d"
+    }
+  ],
+  "atlas": {
+    "file": "atlas.png",
+    "columns": 4,
+    "rows": 4,
+    "tileSize": [
+      400,
+      400
+    ],
+    "source": "cast.png",
+    "qualityReport": "qa/sheet-qc.json"
+  },
+  "animation": {
+    "system": "Canvas 2D and CSS timed by game events",
+    "source": "../game/render.js",
+    "videoModel": null
+  },
+  "sound": {
+    "system": "Web Audio",
+    "source": "../game/audio.js"
+  }
+}

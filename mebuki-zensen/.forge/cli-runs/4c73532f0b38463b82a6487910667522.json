@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "provider": "openai",
+  "kind": "image",
+  "route": "codex-cli",
+  "requestedModel": "codex-image_gen",
+  "options": {
+    "tool": "image_gen"
+  },
+  "promptSha256": "0354d1622fa4bd69195985930ebef37ae4768012cad72534db8e5d67f0f0a109",
+  "references": [
+    {
+      "sha256": "4d9833f47eace2a88e4dfcf48057361bac6362ebb536ea35ece02a6a9104b624",
+      "bytes": 1380422
+    },
+    {
+      "sha256": "ef809b192bc217fbb58563d244a3711214a37750849b010a3d1659d22368af01",
+      "bytes": 30592
+    }
+  ],
+  "fingerprint": "96dc48f3253e32b98a1b5f650e1fee9cfc801669f55f0a4988c1e0946f1ef7c0",
+  "estimate": {
+    "usd": 0.0,
+    "currency": "USD",
+    "pricesVersion": "2026-10-06",
+    "items": [],
+    "basis": "subscription quota call: no per-call USD price; counted by call caps"
+  },
+  "consent": {
+    "provider": "openai",
+    "model": "codex-image_gen",
+    "calls": 1,
+    "estimateUsd": 0.0,
+    "route": "codex-cli",
+    "quota": true,
+    "account": "the user's own Codex sign-in (ChatGPT)",
+    "note": "uses the subscription quota of that sign-in, never API credit"
+  },
+  "artSource": "host_image",
+  "execution": "execute",
+  "status": "submit_unknown",
+  "outputDir": "../../.cache/dawn",
+  "receipt": {
+    "startedAt": "2026-12-27T20:07:11.473Z",
+    "submittedAt": "2026-12-27T20:07:11.481Z",
+    "completedAt": "2026-12-27T20:07:11.566Z",
+    "wallMs": 92,
+    "providerMs": 74,
+    "attempt": 1,
+    "purpose": "route_media image",
+    "toolVersion": "cli_media/0.6.0",
+    "outcomeCode": "PROVIDER_ERROR"
+  },
+  "ledger": {
+    "projectDir": "../..",
+    "reservationId": "434cc84c77614d7a84da792b1e3e23f2",
+    "status": "unknown"
+  },
+  "cliRun": {
+    "tool": "codex",
+    "runId": "4c73532f0b38463b82a6487910667522",
+    "cwd": "<tmp>/forge-cli-4c73532f0b38-0a8fed31",
+    "startedAt": "2026-12-27T20:07:11.473Z",
+    "version": "0.180.0-alpha.5.1",
+    "versionText": "codex-cli 0.180.0-alpha.5.1",
+    "recipe": "codex-exec-imagegen/1",
+    "home": "CODEX_HOME",
+    "verifiedBefore": false
+  },
+  "error": {
+    "code": "PROVIDER_ERROR",
+    "message": "the Codex CLI exited with an error (2026-12-27T20:07:11.543433Z WARN codex_state::runtime: failed to open state db at ~\\.codex\\state_5.sqlite: failed to open state DB at ~\\.codex\\state_5.sqlite: e)"
+  },
+  "errorType": "CliMediaError"
+}
